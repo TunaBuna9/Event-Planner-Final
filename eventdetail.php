@@ -2,23 +2,47 @@
 require __DIR__ . '/includes/database.php';
 require __DIR__ . '/includes/functions.php';
 require __DIR__ . '/classes/Event.php';
-echo $_SERVER['REQUEST_METHOD'];
+
+$id_error_check = "";
 
 // Filtering user input from url, or button links form previous page
-if ($_SERVER['REQUEST_METHOD'] === 'GET'){
+if ($_SERVER['REQUEST_METHOD'] === 'GET') {
     $id = filter_input(INPUT_GET, 'id', FILTER_VALIDATE_INT);
+    $id_error_check = trim(filter_input(INPUT_GET,'id'));
 }
-
-
-// Make setup for invalid operation - troubleshooting
 
 // Gets input and searches table
 $event = getEvent($db, (int) $id);
-$uniEvent = strtotime($event['event_date']);
+
+if ($_SERVER['REQUEST_METHOD'] === 'GET' && $event != false) {
+    $uniEvent = strtotime($event['event_date']);
+} else {
+    $uniEvent = "";
+}
+
 
 // Input is valid, but doesn't correlate with the databse
+// Checks id to give error details
+// Error variable setup
+$idError ='';
+
 if ($event === false) {
-    echo "No results. ";
+    echo "No results. <br>";
+    if ($id_error_check === ""){
+        // Id was left blank, but not because of the int filter
+        $idError= "Please enter an event id or select an event from the upcoming events list!";
+    }
+      elseif ($id === false){
+        // Id included more than just numbers
+        $idError= "To search for an event, please only use numbers, or select an event from the upcoming events list!";
+    }
+    elseif ($event === false){
+        // Id only contains valid values, but is not within the database
+        $idError= "Sorry, there is no current event with that id, please try again or select an event from the upcoming events list!";
+    }else{
+        // Unforseen errors covered
+        $idError= "Sorry, that event couldn't be found, please try again or select an event from the upcoming events list!";
+    }
 }
 
 ?>
@@ -29,9 +53,14 @@ if ($event === false) {
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title><?php echo htmlspecialchars($event['title']) ?> - Details</title>
+    <title>
+        <?php if ($event != false) { ?>
+            <?php echo htmlspecialchars($event['title']) ?> - Details
+        <?php } else { ?>
+            Event Not Found
+        <?php } ?>
+    </title>
     <?php include 'includes/links.php' ?>
-
 </head>
 
 <body>
@@ -53,16 +82,22 @@ if ($event === false) {
 
 
             <!-- Link to sign up + value sending -->
-            <form action="register.php" method="get"> 
-            <!-- TESTING - MAke hidden -->
-                    <input type="hidden" name="event_id" value="<?php echo htmlspecialchars($id) ?>">
+            <form action="register.php" method="get">
+                <!-- TESTING - MAke hidden -->
+                <input type="hidden" name="event_id" value="<?php echo htmlspecialchars($id) ?>">
 
-                    <input type="submit" value="Sign Up for <?php echo htmlspecialchars($event['title']) ?>">
-                </form>
+                <input type="submit" value="Sign Up for <?php echo htmlspecialchars($event['title']) ?>">
+            </form>
         <?php } ?>
 
-        
-        </div>
+        <!-- Error displays -->
+          <?php if ($event === false) { ?>
+                <div>
+                    <?php echo htmlspecialchars($idError) ?>
+                    <a href="events.php"><button>Back to Events</button></a>
+                </div>
+            <?php } ?>
+
     </main>
 
 

@@ -28,9 +28,9 @@ $uniCurDay = time();
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <?php include 'includes/links.php' ?>
 
     <title>Document</title>
-    <?php include 'includes/links.php' ?>
 
 </head>
 

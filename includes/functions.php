@@ -29,4 +29,17 @@ function getEvent(PDO $db, int $event_select)
     return $singleEvent = $statement->fetch();
 }
 
+// When users signs up for an event
+function eventRegister(PDO $db, int $event_id, string $reg_name, string $reg_email){
+    $sql = 'INSERT INTO registrations (id, event_id, name, email, registered_at)
+    VALUES (NULL, :event_id, :reg_name, :reg_email, current_timestamp);';
+
+    $statement = $db->prepare($sql);
+    $statement->execute([
+        ':event_id' => $event_id,
+        ':reg_name' => $reg_name,
+        ':reg_email' => $reg_email,
+    ]);
+}
+
 ?>

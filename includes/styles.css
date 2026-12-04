@@ -1,0 +1,12 @@
+body{
+    font-size: 1.2em;
+}
+
+nav{
+    background-color: #b6b6b6;
+}
+
+.eventTitle{
+    font-weight: bold;
+    font-size: 1.3em;
+}

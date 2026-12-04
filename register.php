@@ -4,8 +4,6 @@ require __DIR__ . '/includes/database.php';
 require __DIR__ . '/includes/functions.php';
 require __DIR__ . '/classes/Event.php';
 
-echo "type: " . $_SERVER['REQUEST_METHOD'];
-
 // __ REGISTRATION FORM CODE __
 $reg_name = "";
 $reg_email = "";
@@ -23,25 +21,39 @@ $errors = [];
 // Page display toggle
 $succsess = false;
 
+// Time variable placeholder
+$uniEvent = '';
 
 if ($_SERVER['REQUEST_METHOD'] === 'GET') {
     $id = filter_input(INPUT_GET, 'event_id', FILTER_VALIDATE_INT) ?? false;
+    $id_check = filter_input(INPUT_GET, 'event_id');
 
-    if ($id === false) {
+    // Empty id
+    if ($id_check == '') {
         $event = false;
-        $urlerrors['invalid_id'] = "Sorry, that's not a valid item. Please try again, or check out upcoming events page for more exciting events!";
+        $urlerrors['invalid_id'] = "Please enter an event id or select an event from the upcoming events list!";
+    }
+
+    // Not int ID
+    elseif ($id === false) {
+        $event = false;
+        $urlerrors['invalid_id'] = "Sorry, that's not a valid event id. Please only search using the id number, or check out upcoming events page for more exciting events!";
     } else {
         $event = getEvent($db, (int) $id);
 
+        // No match for validated id
         if ($event == null) {
             $event === false;
-            $urlerrors['id_nomatch'] = "Sorry, there's no item matching that id. Please try again, or check out upcoming events page for more exciting events!";
-        } else {
-            // Date Check
+            $urlerrors['id_nomatch'] = "Sorry, there's no event matching that id. Please try again, or check out upcoming events page for more exciting events!";
+        }
+        // ID was valid and in database
+        else {
             $uniCurDay = time();
+
+            // Date Check
             if ($uniCurDay >= strtotime($event['event_date'])) {
                 $event = false;
-                $urlerrors['date'] = "Sorry, this event is already over.";
+                $urlerrors['date'] = "Sorry, this event is already over. Check out upcoming events page for exciting events you can join today!";
             }
         }
     }
@@ -69,29 +81,15 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         }
     };
 
-    // TESTING
+    // Confirmation Display
     if (!$errors) {
-        echo "Ready for sql";
-
-        // SQL STATEMENTS!!!! 
-
-        // CHECK FOR 
         $succsess = true;
+        $uniEvent = strtotime($event['event_date']);
+
+        // Register's user + info to database
+        eventRegister($db, $id, $reg_name, $reg_email);
     }
 }
-
-
-// TESTING
-echo "<br>";
-echo "ID: " . $id;
-echo "<br>";
-echo "NAme: " . $reg_name;
-echo "<br>";
-echo "email: " . $reg_email;
-
-// ERROR HANDELING + ONLY ALLOW FUTRE EVENTSs
-
-
 
 ?>
 
@@ -165,7 +163,24 @@ echo "email: " . $reg_email;
 
 
             <?php if ($succsess == true) { ?>
-                <p>DISPLAY RESULTS HERE</p>
+                <h1>
+                    You're all signed up!
+                </h1>
+                <div>
+                    <p class="eventTitle">Event: <?php echo htmlspecialchars($event['title']) ?></p>
+
+                    <p>
+                        Registered Attendee: <?php echo htmlspecialchars($reg_name) ?>
+                        <br>
+                        Registered Email: <?php echo htmlspecialchars($reg_email) ?>
+
+                        <ul>
+                            <li>Date: <?php echo htmlspecialchars(date('F j, Y - g:ia', $uniEvent)); ?></li>
+                            <li>Location: <?php echo htmlspecialchars($event['location']) ?></li>
+                        </ul>
+                        <?php echo htmlspecialchars($event['description']) ?>
+                    </p>
+                </div>
             <?php } ?>
 
 
