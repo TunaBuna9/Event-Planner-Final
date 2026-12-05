@@ -1,0 +1,71 @@
+<?php
+require __DIR__ . '/includes/database.php';
+require __DIR__ . '/includes/functions.php';
+
+
+$username = '';
+$password = '';
+$loginErrors = '';
+
+if ($_SERVER['REQUEST_METHOD'] === 'POST') {
+    $username = trim($_POST['username'] ?? '');
+    $password = $_POST['password'] ?? '';
+
+    if ($username === '' || $password === ''){
+        $loginErrors = "Please enter your username and password.";
+    }
+    else{
+        $credCheck = adminCheck($db, $username, $password);
+
+        if ($credCheck && password_verify($password, $credCheck['password_hash'])){
+
+            $_SESSION['user_id'] = $credCheck['id'];
+            $_SESSION['username'] = $credCheck['username'];
+
+            header('Location: modify.php');
+            exit;
+
+        }else{
+            $loginErrors = "You username or password is incorrect.";
+        }
+    }
+}
+
+?>
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <?php include 'includes/links.php' ?>
+
+    <title>Login</title>
+
+</head>
+
+<body>
+    <?php include 'includes/navigation.php' ?>
+    <main>
+        <h1>Login</h1>
+        <form action="login.php" method="POST">
+            <label for="username">Username</label>
+            <input type="text" id="username" name="username" value="<?= htmlspecialchars($username) ?>">
+
+            <!-- Don't keep value -->
+            <label for="password">Password</label>
+            <!-- PAssword instead of text to hide input (Shows dots) -->
+            <input type="password" id="password" name="password">
+
+            <?php if($loginErrors != ''){?>
+                <p class="alert"><?php echo htmlspecialchars($loginErrors) ?></p>
+            <?php } ?>
+
+            <p><button type="submit">Log in</button></p>
+        </form>
+    </main>
+
+</body>
+
+</html>

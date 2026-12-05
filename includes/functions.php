@@ -30,7 +30,8 @@ function getEvent(PDO $db, int $event_select)
 }
 
 // When users signs up for an event
-function eventRegister(PDO $db, int $event_id, string $reg_name, string $reg_email){
+function eventRegister(PDO $db, int $event_id, string $reg_name, string $reg_email)
+{
     $sql = 'INSERT INTO registrations (id, event_id, name, email, registered_at)
     VALUES (NULL, :event_id, :reg_name, :reg_email, current_timestamp);';
 
@@ -40,6 +41,18 @@ function eventRegister(PDO $db, int $event_id, string $reg_name, string $reg_ema
         ':reg_name' => $reg_name,
         ':reg_email' => $reg_email,
     ]);
+}
+
+
+function adminCheck(PDO $db, string $username, string $password)
+{
+
+// Need admin id??
+    $sql = 'SELECT admins.id, admins.username, admins.password_hash FROM `admins` WHERE admins.username = :username; ';
+
+    $statement = $db->prepare($sql);
+    $statement->execute([':username' => $username]);
+    return $statement->fetch();
 }
 
 ?>
