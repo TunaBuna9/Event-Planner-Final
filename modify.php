@@ -25,7 +25,7 @@ $allEvents = getAllEvents($db);
     <main>
         <h1>Modify Events</h1>
         <div class= "sub-nav">
-            <a href="">Add Event</a> * <a href="">See all Registrations</a>
+            <a href="add.php">Add Event</a> * <a href="">See all Registrations</a>
 
         </div>
 
@@ -42,10 +42,7 @@ $allEvents = getAllEvents($db);
                     <?php echo htmlspecialchars($event->location); ?>
 
                     <br>
-                    <?php echo htmlspecialchars($event->description); 
-                    
-                    // TESTING DELETE LATER
-                    echo "<br> ID:" . $event->id;?>
+                    <?php echo htmlspecialchars($event->description); ?>
                                 
                 </p>
                 <!-- Flex box? -->

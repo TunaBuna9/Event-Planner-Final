@@ -1,5 +1,4 @@
 
-
 <?php
 
 // Reterives all events from the events database and puts it into an array
@@ -43,11 +42,46 @@ function eventRegister(PDO $db, int $event_id, string $reg_name, string $reg_ema
     ]);
 }
 
+// Add new Event
+function addEvent(PDO $db, Event $newEvent): void
+{
+    $sql = 'INSERT INTO events (title, event_date, location, description)
+            VALUES (:title, :event_date, :location, :description)';
+    $statement = $db->prepare($sql);
+    $statement->execute([
+        ':title' => $newEvent->title,
+        ':event_date' => $newEvent->event_date,
+        ':location' => $newEvent->location,
+        ':description' => $newEvent->description
+    
+    ]);
+}
+
+// Update existing Event
+function updateEvent(PDO $db, Event $newEvent): void
+{
+    $sql = 'UPDATE events 
+    SET id = :id, title = :title, event_date = :event_date, location = :location, description = :description
+    WHERE id = :id;';
+    $statement = $db->prepare($sql);
+    $statement->execute([
+        ':id' => $newEvent->id,
+        ':title' => $newEvent->title,
+        ':event_date' => $newEvent->event_date,
+        ':location' => $newEvent->location,
+        ':description' => $newEvent->description        
+        
+
+    ]);
+}
+
+
+
 
 function adminCheck(PDO $db, string $username, string $password)
 {
 
-// Need admin id??
+    // Need admin id??
     $sql = 'SELECT admins.id, admins.username, admins.password_hash FROM `admins` WHERE admins.username = :username; ';
 
     $statement = $db->prepare($sql);

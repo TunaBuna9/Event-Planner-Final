@@ -83,7 +83,6 @@ if ($event === false) {
 
             <!-- Link to sign up + value sending -->
             <form action="register.php" method="get">
-                <!-- TESTING - MAke hidden -->
                 <input type="hidden" name="event_id" value="<?php echo htmlspecialchars($id) ?>">
 
                 <input type="submit" value="Sign Up for <?php echo htmlspecialchars($event['title']) ?>">

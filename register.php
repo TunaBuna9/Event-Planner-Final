@@ -77,7 +77,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     } else {
         $checkEmail = trim(filter_input(INPUT_POST, 'email', FILTER_VALIDATE_EMAIL) ?? '');
         if ($checkEmail === '') {
-            $errors['email'] = 'That adress does not exist. Please enter a valid email address';
+            $errors['email'] = 'That address does not exist. Please enter a valid email address';
         }
     };
 
