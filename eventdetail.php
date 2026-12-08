@@ -1,4 +1,5 @@
 <?php
+
 require __DIR__ . '/includes/database.php';
 require __DIR__ . '/includes/functions.php';
 require __DIR__ . '/classes/Event.php';

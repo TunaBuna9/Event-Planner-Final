@@ -1,12 +1,18 @@
-body{
+body {
     font-size: 1.2em;
 }
 
-nav{
+nav {
     background-color: #b6b6b6;
 }
 
-.eventTitle{
+.eventTitle {
     font-weight: bold;
     font-size: 1.3em;
+}
+
+button {
+    border-radius: 10px;
+    padding-left: 1%;
+    padding-right: 1%;
 }

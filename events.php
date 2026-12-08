@@ -1,4 +1,5 @@
 <?php
+
 require __DIR__ . '/includes/database.php';
 require __DIR__ . '/includes/functions.php';
 require __DIR__ . '/classes/Event.php';
@@ -16,7 +17,8 @@ $noEvenMess = "";
 // Gets current day 
 $uniCurDay = time();
 
-// TEST Empty array to check no event message $eventList = [];
+//Empty array to check no event message 
+// $eventList = [];
 
 
 

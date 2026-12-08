@@ -1,7 +1,3 @@
-<?php
-$signedIn = isset($_SESSION['id']);
-?>
-
 <nav class="navbar navbar-expand-lg ">
   <div class="container-fluid">
     <a class="navbar-brand" href="events.php">
@@ -13,36 +9,51 @@ $signedIn = isset($_SESSION['id']);
     </button>
     <div class="collapse navbar-collapse " id="navbarNav">
       <ul class="navbar-nav justify-content-between w-100 text-center">
+
         <li class="nav-item">
-          <a class="nav-link" href="events.php">Upcoming Events</a>
+          <ul class="navbar-nav justify-content-start w-100 text-center ">
+
+                  <?php if (!isset($_SESSION['admin'])) { ?>
+
+            <li class="nav-item">
+              <a class="nav-link" href="index.php">Home</a>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link" href="events.php">Upcoming Events</a>
+            </li>
+                <?php } ?>
+
         </li>
-
-        <li class="nav-item">
-          <!-- Modify for log out!! -->
-
-          <?php if ($signedIn != '') { ?>
-
-            <ul class="navbar-nav justify-content-end w-100 text-center reversed">
-
-              <li class="nav-item">
-                <a class="nav-link" href="logout.php">Thing1</a>
-              </li>
-              <li class="nav-item">
-                <a class="nav-link" href="logout.php">Thing2</a>
-              </li>
-              <li class="nav-item">
-                <a class="nav-link" href="logout.php">Log Out</a>
-              </li>
-            </ul>
-
-          <?php } else { ?>
-        <li class="nav-item">
-          <a class="nav-link" href="login.php">Log In</a>
-        </li>
-      <?php } ?>
-      </li>
-
       </ul>
+
+      <li class="nav-item">
+        <!-- If admin, show extra on the right side (Large screen) -->
+        <?php if (isset($_SESSION['admin'])) { ?>
+
+          <ul class="navbar-nav justify-content-end w-100 text-center reversed">
+
+            <li class="nav-item">
+              <a class="nav-link" href="modify.php">All Events</a>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link" href="add.php">Add Event</a>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link" href="allreg.php">All Registrations</a>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link" href="logout.php">Log Out</a>
+            </li>
+          </ul>
+
+        <?php } else { ?>
+      <li class="nav-item">
+        <a class="nav-link" href="login.php">Log In</a>
+      </li>
+    <?php } ?>
+    </li>
+
+    </ul>
     </div>
   </div>
 </nav>

@@ -1,6 +1,44 @@
 <?php
+session_start();
+
 require __DIR__ . '/includes/database.php';
 require __DIR__ . '/includes/functions.php';
+
+// Ensures loggined in first
+$adminCheck = $_SESSION['admin'] ?? null;
+if ($adminCheck != true) {
+    header('Location: login.php');
+    exit;
+}
+
+// Only clears session when 'yes' is clicked
+if ($_SERVER['REQUEST_METHOD'] === 'POST') {
+
+    
+    $_SESSION['admin'] = null;
+
+    if (ini_get('session.use_cookies')) {
+        $cookie = session_get_cookie_params();
+
+        setcookie(session_name(), '', [
+            'expires' => time() - 3600, // One hour ago.
+            'path' => $cookie['path'],
+            'domain' => $cookie['domain'],
+            'secure' => $cookie['secure'],
+            'httponly' => $cookie['httponly'],
+        ]);
+    }
+
+    session_destroy(); // Delete the saved session data on the server.
+    header('Location: index.php');
+    exit;
+
+
+}
+
+
+
+
 
 
 
@@ -23,11 +61,16 @@ require __DIR__ . '/includes/functions.php';
     <main>
         <h1>Logout</h1>
         <p>Are you sure you want to logout?</p>
-        <a href="##"><button>Yes</button></a>
+        <form action="#" method="POST">
+            <input type="text" name="logout" value="true">
+            <button type="submit">Yes</button>
+
+        </form>
+
         <!-- ACTION TO LOG OUT/CLEAR COOKIES -->
         <a href="modify.php"><button>No</button></a>
 
-       
+
     </main>
 
 </body>

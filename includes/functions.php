@@ -75,7 +75,9 @@ function updateEvent(PDO $db, Event $newEvent): void
     ]);
 }
 
-
+function deleteEvent(PDO $db, int $id){
+    
+}
 
 
 function adminCheck(PDO $db, string $username, string $password)

@@ -1,4 +1,5 @@
 <?php
+session_start();
 require __DIR__ . '/includes/database.php';
 require __DIR__ . '/includes/functions.php';
 
@@ -21,6 +22,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
 
             $_SESSION['user_id'] = $credCheck['id'];
             $_SESSION['username'] = $credCheck['username'];
+            $_SESSION['admin'] = true;
 
             header('Location: modify.php');
             exit;
