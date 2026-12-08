@@ -16,3 +16,8 @@ button {
     padding-left: 1%;
     padding-right: 1%;
 }
+
+.eventbox{
+    border: 2px solid black;
+    margin: 2%;
+}

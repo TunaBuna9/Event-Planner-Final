@@ -1,6 +1,12 @@
 <?php
 session_start();
 
+$adminCheck = $_SESSION['admin'];
+if ($adminCheck != true){
+    header('Location: login.php');
+    exit;
+}
+
 require __DIR__ . '/includes/database.php';
 require __DIR__ . '/includes/functions.php';
 require __DIR__ . '/classes/Event.php';

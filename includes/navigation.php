@@ -1,6 +1,6 @@
 <nav class="navbar navbar-expand-lg ">
   <div class="container-fluid">
-    <a class="navbar-brand" href="events.php">
+    <a class="navbar-brand" href="index.php">
       <img src="images/icon.png" alt="Logo" width="30" height="24" class="d-inline-block align-text-top">
       BRAND NAME
     </a>
@@ -12,17 +12,12 @@
 
         <li class="nav-item">
           <ul class="navbar-nav justify-content-start w-100 text-center ">
-
-                  <?php if (!isset($_SESSION['admin'])) { ?>
-
             <li class="nav-item">
               <a class="nav-link" href="index.php">Home</a>
             </li>
             <li class="nav-item">
               <a class="nav-link" href="events.php">Upcoming Events</a>
             </li>
-                <?php } ?>
-
         </li>
       </ul>
 

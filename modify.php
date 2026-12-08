@@ -1,5 +1,12 @@
 <?php
 session_start();
+
+$adminCheck = $_SESSION['admin'];
+if ($adminCheck != true) {
+    header('Location: login.php');
+    exit;
+}
+
 require __DIR__ . '/includes/database.php';
 require __DIR__ . '/includes/functions.php';
 require __DIR__ . '/classes/Event.php';
@@ -8,6 +15,17 @@ $allEvents = getAllEvents($db);
 
 // Toggle to Demo no events
 // $allEvents = null;
+
+if ($_SERVER['REQUEST_METHOD'] === 'POST') {
+    $id = filter_input(INPUT_POST, 'event_id', FILTER_VALIDATE_INT);
+
+    if ($id != null) {
+        deleteEvent($db, $id);
+        
+        // Refreshes page, so the list can update
+        header('Location: modify.php');
+    }
+}
 
 ?>
 
@@ -32,7 +50,7 @@ $allEvents = getAllEvents($db);
             <?php foreach ($allEvents as $event) {
                 $uniEvent = strtotime($event->event_date);
             ?>
-                <div>
+                <div class="eventbox">
                     <p> <b><?php echo htmlspecialchars($event->title) ?> </b>
                         <br>
                         Date:
@@ -52,9 +70,9 @@ $allEvents = getAllEvents($db);
                         <a href="edit.php?id=<?= htmlspecialchars((int)$event->id) ?>"><button>Edit Event</button></a>
 
                         <!-- Delete Event -->
-                    <form action="" method="GET" class="inline">
-                        <input type="hidden" name="event_id" value="<?php ($event->id) ?>">
-                        <button><b class="text-danger">Delete Event</b></button>
+                    <form action="modify.php" method="POST" class="inline">
+                        <input type="hidden" name="event_id" value="<?php echo ($event->id)  ?>">
+                        <button type="submit"><b class="text-danger">Delete Event</b></button>
                     </form>
                     </p>
                 </div>

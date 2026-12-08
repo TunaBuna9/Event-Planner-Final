@@ -1,10 +1,11 @@
 
 <?php
 
-// Reterives all events from the events database and puts it into an array
+// Reterives all events from the events database and puts it into an array 
+// Also sorted by date, oldest, current, then furture
 function getAllEvents(PDO $db)
 {
-    $sql = 'SELECT id, title, event_date, location, description FROM `events` WHERE 1';
+    $sql = 'SELECT id, title, event_date, location, description FROM `events` WHERE 1 ORDER BY event_date ASC';
 
     $statement = $db->query($sql);
     $recordSet = $statement->fetchAll(PDO::FETCH_ASSOC);
@@ -76,7 +77,11 @@ function updateEvent(PDO $db, Event $newEvent): void
 }
 
 function deleteEvent(PDO $db, int $id){
-    
+    $sql= 'DELETE FROM events WHERE id = :id; ';
+    $statement=$db->prepare($sql);
+    $statement->execute([
+        ':id' => $id
+    ]);
 }
 
 

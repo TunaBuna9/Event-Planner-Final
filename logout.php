@@ -33,14 +33,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     header('Location: index.php');
     exit;
 
-
 }
-
-
-
-
-
-
 
 ?>
 
@@ -62,17 +55,12 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         <h1>Logout</h1>
         <p>Are you sure you want to logout?</p>
         <form action="#" method="POST">
-            <input type="text" name="logout" value="true">
+            <input type="hidden" name="logout" value="true">
             <button type="submit">Yes</button>
-
         </form>
 
-        <!-- ACTION TO LOG OUT/CLEAR COOKIES -->
         <a href="modify.php"><button>No</button></a>
-
-
     </main>
-
 </body>
 
 </html>
