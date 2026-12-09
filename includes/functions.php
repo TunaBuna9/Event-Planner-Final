@@ -43,7 +43,7 @@ function eventRegister(PDO $db, int $event_id, string $reg_name, string $reg_ema
     ]);
 }
 
-// Add new Event
+// Add new Event - Admin Side
 function addEvent(PDO $db, Event $newEvent): void
 {
     $sql = 'INSERT INTO events (title, event_date, location, description)
@@ -58,7 +58,7 @@ function addEvent(PDO $db, Event $newEvent): void
     ]);
 }
 
-// Update existing Event
+// Update existing Event - Admin Side
 function updateEvent(PDO $db, Event $newEvent): void
 {
     $sql = 'UPDATE events 
@@ -71,11 +71,11 @@ function updateEvent(PDO $db, Event $newEvent): void
         ':event_date' => $newEvent->event_date,
         ':location' => $newEvent->location,
         ':description' => $newEvent->description        
-        
 
     ]);
 }
 
+// Delete Event - Admin Side
 function deleteEvent(PDO $db, int $id){
     $sql= 'DELETE FROM events WHERE id = :id; ';
     $statement=$db->prepare($sql);
@@ -84,11 +84,42 @@ function deleteEvent(PDO $db, int $id){
     ]);
 }
 
+// Lists Registered Users by Event ID
+// function getAllReg(PDO $db, int $id){
+//     $sql = 'SELECT events.id, registrations.name, registrations.email FROM events INNER JOIN registrations ON registrations.event_id =events.id WHERE events.id = :id; ';
 
+//     $statement = $db->prepare($sql);
+//     $statement->execute([
+//         ':id' => $id
+//     ]);
+
+//     $row = $statement->fetch(PDO::FETCH_ASSOC);
+
+//     return User::fromRow($row);
+
+// }
+
+
+function getAllReg(PDO $db, int $id): array{
+    $sql = 'SELECT events.id, registrations.name, registrations.email FROM events INNER JOIN registrations ON registrations.event_id =events.id WHERE events.id = :id; ';
+
+    $list = [];
+    $statement = $db->prepare($sql);
+    $statement->execute([
+        ':id' => $id
+    ]);
+
+foreach ($statement->fetchAll(PDO::FETCH_ASSOC) as $row){
+    $list[] = User::fromRow($row);
+}
+
+    return $list;
+
+}
+
+// Checks for admin
 function adminCheck(PDO $db, string $username, string $password)
 {
-
-    // Need admin id??
     $sql = 'SELECT admins.id, admins.username, admins.password_hash FROM `admins` WHERE admins.username = :username; ';
 
     $statement = $db->prepare($sql);
