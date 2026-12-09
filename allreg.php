@@ -41,7 +41,7 @@ $message = "";
         <!-- Only shows block if there is an event -->
         <?php if ($allEvents != null) { ?>
 
-            <!-- Displays each event, but only if there are registrations, otherwise, it will not show the event title -->
+            <!-- Displays each event, but only if there are registrations, otherwise, it will not show the event title. Inlcudes past events for record keeping. -->
             <?php foreach ($allEvents as $event) {
                 $user = getAllReg($db, $event->id);
 
@@ -50,16 +50,19 @@ $message = "";
             ?>
                 <?php if ($user != null) { ?>
 
-                    <p> <b><?php echo htmlspecialchars($event->title) ?> </b>
+                   <div class="bord">
+                     <p> <b><?php echo htmlspecialchars($event->title) ?> </b>
 
                     <?php foreach ($user as $details) { ?>
-                    <p>
+                    <p class ="ms-3">
                         <?php echo htmlspecialchars($details->name) ?> 
                          - 
                         <?php echo htmlspecialchars($details->email) ?>
                     </p>
 
                 <?php } ?>
+                                   </div>
+
             <?php } ?>
 
         <?php } ?>

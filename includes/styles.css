@@ -18,6 +18,15 @@ button {
 }
 
 .eventbox{
-    border: 2px solid black;
     margin: 2%;
+}
+
+.bord{
+    border: 3px solid black;
+    border-radius: 5px;
+    padding: 2% 2% 1% 2%;
+}
+
+.buttonsRight{
+    text-align: end;
 }

@@ -21,7 +21,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
 
     if ($id != null) {
         deleteEvent($db, $id);
-        
+
         // Refreshes page, so the list can update
         header('Location: modify.php');
     }
@@ -50,31 +50,37 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
             <?php foreach ($allEvents as $event) {
                 $uniEvent = strtotime($event->event_date);
             ?>
-                <div class="eventbox">
-                    <p> <b><?php echo htmlspecialchars($event->title) ?> </b>
-                        <br>
-                        Date:
+                <div class="bord eventbox">
+                    <h2><?php echo htmlspecialchars($event->title) ?> </h2>
+                    <p>
+                        <b>Date:</b>
                         <?php echo htmlspecialchars(date('F j, Y - g:ia', $uniEvent)); ?>
                         <br>
-                        Location:
+                        <b>Location:</b>
                         <?php echo htmlspecialchars($event->location); ?>
 
                         <br>
+                        <!-- <b>Description:</b> -->
+                         <hr>
                         <?php echo htmlspecialchars($event->description); ?>
+                        <hr>
 
                     </p>
-                    <!-- Flex box? -->
                     <p class="text-secondary">
 
+                    <div class="buttonsRight">
+                        <form action="modify.php" method="POST">
+
                         <!-- Edit Event -->
-                        <a href="edit.php?id=<?= htmlspecialchars((int)$event->id) ?>"><button>Edit Event</button></a>
+                        <a href="edit.php?id=<?= htmlspecialchars((int)$event->id) ?>"><button class="inline me-3">Edit Event</button></a>
 
                         <!-- Delete Event -->
-                    <form action="modify.php" method="POST" class="inline">
                         <input type="hidden" name="event_id" value="<?php echo ($event->id)  ?>">
-                        <button type="submit"><b class="text-danger">Delete Event</b></button>
+                        <button type="submit"><b class="text-danger inline">Delete Event</b></button>
                     </form>
+                    </div>
                     </p>
+
                 </div>
             <?php } ?>
         <?php } else { ?>

@@ -100,8 +100,10 @@ function deleteEvent(PDO $db, int $id){
 // }
 
 
+// Take id and creates an array of 'User' objects.
+// Sorted by alphebetic order when applicable
 function getAllReg(PDO $db, int $id): array{
-    $sql = 'SELECT events.id, registrations.name, registrations.email FROM events INNER JOIN registrations ON registrations.event_id =events.id WHERE events.id = :id; ';
+    $sql = 'SELECT events.id, registrations.name, registrations.email FROM events INNER JOIN registrations ON registrations.event_id =events.id WHERE events.id = :id ORDER BY registrations.name ASC;';
 
     $list = [];
     $statement = $db->prepare($sql);
@@ -112,9 +114,7 @@ function getAllReg(PDO $db, int $id): array{
 foreach ($statement->fetchAll(PDO::FETCH_ASSOC) as $row){
     $list[] = User::fromRow($row);
 }
-
     return $list;
-
 }
 
 // Checks for admin
