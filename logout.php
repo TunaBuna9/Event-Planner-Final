@@ -14,7 +14,7 @@ if ($adminCheck != true) {
 // Only clears session when 'yes' is clicked
 if ($_SERVER['REQUEST_METHOD'] === 'POST') {
 
-    
+
     $_SESSION['admin'] = null;
 
     if (ini_get('session.use_cookies')) {
@@ -29,10 +29,9 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         ]);
     }
 
-    session_destroy(); // Delete the saved session data on the server.
+    session_destroy();
     header('Location: index.php');
     exit;
-
 }
 
 ?>
@@ -53,13 +52,16 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     <?php include 'includes/navigation.php' ?>
     <main>
         <h1>Logout</h1>
-        <p>Are you sure you want to logout?</p>
-        <form action="#" method="POST">
-            <input type="hidden" name="logout" value="true">
-            <button type="submit">Yes</button>
-        </form>
+        <div class="bord eventbox text-center">
+            <h2 class="sublabel">Are you sure you want to logout?</h2>
+            <form action="#" method="POST" class="ms-3 formMax">
+                <input type="hidden" name="logout" value="true">
+                <button type="submit">Yes</button>
+            </form>
+            <a href="modify.php"><button>No</button></a>
 
-        <a href="modify.php"><button>No</button></a>
+        </div>
+
     </main>
 </body>
 

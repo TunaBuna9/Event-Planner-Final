@@ -1,14 +1,41 @@
-body {
-    font-size: 1.2em;
+html {
+
+    height: 100%;
+    width: 100%;
 }
 
+body {
+    font-size: 1.2em;
+    background-color: #e0eef8;
+    margin-bottom: 3%;
+}
+
+
 nav {
-    background-color: #b6b6b6;
+    background-color: #8ebfe5;
+    border-bottom: 2px solid #355872;
+}
+
+/* Title for pages */
+h1 {
+    text-align: center;
+    margin-top: 5%;
+}
+
+.sublabel {
+    font-size: 1.2em;
+    text-align: center;
+    padding: 10px;
 }
 
 .eventTitle {
     font-weight: bold;
     font-size: 1.3em;
+}
+
+
+.textAlignToggle {
+    text-align: center;
 }
 
 button {
@@ -17,16 +44,115 @@ button {
     padding-right: 1%;
 }
 
-.eventbox{
-    margin: 2%;
+.eventbox {
+    margin: 5%;
 }
 
-.bord{
-    border: 3px solid black;
-    border-radius: 5px;
+.bord {
+    border: 3px solid #355872;
+    border-radius: 15px;
     padding: 2% 2% 1% 2%;
+    background-color: white;
 }
 
-.buttonsRight{
+.buttonsRight {
     text-align: end;
+    margin-bottom: 2%;
+}
+
+/* Whitepace glitch on modify event edit - troubleshoot */
+.buttonsRight a {
+    text-decoration: none;
+}
+
+.formMax {
+    display: inline;
+}
+
+.nameList {
+    border: 3px solid #3558729f;
+    margin: 5px;
+}
+.nameList ul{
+    padding: 0%;
+    margin: 0%;
+}
+
+.nameList li {
+    list-style: none;
+    padding: 5px;
+    margin-left: -32px;
+}
+
+.nameList li:nth-child(even) {
+    background-color: #f8f8f9;
+}
+
+.nameList li:nth-child(odd) {
+    background-color: #d2d2d274;
+}
+
+.nameList li:hover {
+    background-color: #c4e0f8;
+}
+
+
+
+/* Medium and up */
+@media (min-width: 768px) {
+    body {
+        background-color: yellow;
+    }
+}
+
+/* Large */
+@media (min-width: 992px) {
+    body {
+        background-color: rgb(30, 255, 0);
+
+    }
+
+    main {
+        margin-left: 10%;
+        margin-right: 10%;
+
+    }
+
+    .eventbox {
+        margin: 2%;
+    }
+
+    .buttonsRight {
+        margin-bottom: 1%;
+    }
+}
+
+
+
+/*Extra Large */
+@media (min-width: 1200px) {
+    body {
+        background-color: rgb(255, 0, 64);
+
+    }
+
+    main {
+        margin-left: 15%;
+        margin-right: 15%;
+
+    }
+
+    h1 {
+        margin-top: 2%;
+        margin-bottom: 2%;
+
+    }
+
+    .eventbox {
+        margin: 1%;
+    }
+
+    .buttonsRight {
+        margin-bottom: 0%;
+    }
 }

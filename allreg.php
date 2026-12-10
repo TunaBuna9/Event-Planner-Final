@@ -13,7 +13,9 @@ require __DIR__ . '/classes/Event.php';
 require __DIR__ . '/classes/User.php';
 
 $allEvents = getAllEvents($db);
-$message = "";
+
+// Default value so it doesn't trigger false with no events.
+$user = true;
 
 // Toggle for no events demo
 // $allEvents = [];
@@ -50,36 +52,43 @@ $message = "";
             ?>
                 <?php if ($user != null) { ?>
 
-                   <div class="bord">
-                     <p> <b><?php echo htmlspecialchars($event->title) ?> </b>
+                    <div class="bord eventbox">
+                        <p> <b><?php echo htmlspecialchars($event->title) ?> </b>
+                        <ul class="nameList">
 
-                    <?php foreach ($user as $details) { ?>
-                    <p class ="ms-3">
-                        <?php echo htmlspecialchars($details->name) ?> 
-                         - 
-                        <?php echo htmlspecialchars($details->email) ?>
-                    </p>
+                            <?php foreach ($user as $details) { ?>
+                                <li>
+                                    <?php echo htmlspecialchars($details->name) ?>
+                                    -
+                                    <?php echo htmlspecialchars($details->email) ?>
+                                </li>
 
+
+                            <?php } ?>                        
+
+                        </ul>
+                    </div>
                 <?php } ?>
-                                   </div>
-
             <?php } ?>
 
         <?php } ?>
 
-    <?php } ?>
+        <?php if ($allEvents == null) { ?>
+            <div class="bord eventbox text-center">
+                <p>There are currently no events for users to sign up for.<br>Create a new event and check back here for registrations.</p>
+                <a href="add.php"><button>Add Event</button></a>
+            </div>
 
-    <?php if ($allEvents == null) { ?>
-        <p>There are currently no events for users to sign up for.<br>Create a new event and check back here for registrations.</p>
-        <div class="sub-nav">
-            <a href="add.php"><button>Add Event</button></a>
-        </div>
-    <?php } ?>
 
-     <?php if ($user == null) { ?>
-        <p>You have events, but no one have registered for them yet.<br>Check back here for registrations later.</p>
+        <?php } ?>
 
-    <?php } ?>
+        <?php if ($user == null) { ?>
+            <div class="bord eventbox text-center">
+                <p>You have events created, but no one has registered for them yet.<br>Check back here later to see any new registrations.</p>
+            </div>
+
+
+        <?php } ?>
 
 
     </main>
