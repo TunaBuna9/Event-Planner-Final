@@ -11,4 +11,5 @@ try {
 } catch (PDOException $pdoError) {
     $pdoError = $pdoError->getMessage();
     echo "We're sorry, we're unable to connect to the database at this time...";
+    exit;
 }

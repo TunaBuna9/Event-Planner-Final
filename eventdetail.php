@@ -10,7 +10,7 @@ $id_error_check = "";
 // Filtering user input from url, or button links form previous page
 if ($_SERVER['REQUEST_METHOD'] === 'GET') {
     $id = filter_input(INPUT_GET, 'id', FILTER_VALIDATE_INT);
-    $id_error_check = trim(filter_input(INPUT_GET,'id'));
+    $id_error_check = trim(filter_input(INPUT_GET, 'id'));
 }
 
 // Gets input and searches table
@@ -26,24 +26,21 @@ if ($_SERVER['REQUEST_METHOD'] === 'GET' && $event != false) {
 // Input is valid, but doesn't correlate with the databse
 // Checks id to give error details
 // Error variable setup
-$idError ='';
+$idError = '';
 
 if ($event === false) {
-    echo "No results. <br>";
-    if ($id_error_check === ""){
+    if ($id_error_check === "") {
         // Id was left blank, but not because of the int filter
-        $idError= "Please enter an event id or select an event from the upcoming events list!";
-    }
-      elseif ($id === false){
+        $idError = "Please enter an event id or select an event from the upcoming events list!";
+    } elseif ($id === false) {
         // Id included more than just numbers
-        $idError= "To search for an event, please only use numbers, or select an event from the upcoming events list!";
-    }
-    elseif ($event === false){
+        $idError = "To search for an event, please only use numbers, or select an event from the upcoming events list!";
+    } elseif ($event === false) {
         // Id only contains valid values, but is not within the database
-        $idError= "Sorry, there is no current event with that id, please try again or select an event from the upcoming events list!";
-    }else{
+        $idError = "Sorry, there is no current event with that id, please try again or select an event from the upcoming events list!";
+    } else {
         // Unforseen errors covered
-        $idError= "Sorry, that event couldn't be found, please try again or select an event from the upcoming events list!";
+        $idError = "Sorry, that event couldn't be found, please try again or select an event from the upcoming events list!";
     }
 }
 
@@ -69,35 +66,46 @@ if ($event === false) {
     <?php include 'includes/navigation.php' ?>
 
     <main>
-        <!-- Only displays details if the event id exists -->
-        <?php if ($event != false) { ?>
-            <h1><?php echo htmlspecialchars($event['title']) ?></h1>
-            <div>
-                <p>
-                <ul>
-                    <li>Date: <?php echo htmlspecialchars(date('F j, Y - g:ia', $uniEvent)); ?></li>
-                    <li>Location: <?php echo htmlspecialchars($event['location']) ?></li>
-                </ul>
-                <?php echo htmlspecialchars($event['description']) ?>
-                </p>
-            </div>
+        <div class="bord smallbox">
+            <!-- Only displays details if the event id exists -->
+            <?php if ($event != false) { ?>
 
-
-            <!-- Link to sign up + value sending -->
-            <form action="register.php" method="get">
-                <input type="hidden" name="event_id" value="<?php echo htmlspecialchars($id) ?>">
-
-                <input type="submit" value="Sign Up for <?php echo htmlspecialchars($event['title']) ?>">
-            </form>
-        <?php } ?>
-
-        <!-- Error displays -->
-          <?php if ($event === false) { ?>
+                <a href="events.php" class="ms-3"> <i class="fa-solid fa-arrow-left-long"></i> Back to Events List</a>
+                <h1><?php echo htmlspecialchars($event['title']) ?></h1>
                 <div>
+                    <p>
+                    <ul>
+                        <li>Date: <?php echo htmlspecialchars(date('F j, Y - g:ia', $uniEvent)); ?></li>
+                        <li>Location: <?php echo htmlspecialchars($event['location']) ?></li>
+                    </ul>
+                    <hr>
+                    <?php echo htmlspecialchars($event['description']) ?>
+                    <hr>
+                    </p>
+                </div>
+
+
+                <!-- Link to sign up + value sending -->
+                <form action="register.php" method="get">
+                    <input type="hidden" name="event_id" value="<?php echo htmlspecialchars($id) ?>">
+
+                    <div class="text-center">
+                        <button type="submit" >Sign Up for <?php echo htmlspecialchars($event['title']) ?></button>
+                    </div>
+                </form>
+            <?php } ?>
+
+            <!-- Error displays -->
+            <?php if ($event === false) { ?>
+                <div class="text-center">
                     <?php echo htmlspecialchars($idError) ?>
+                    <br>
                     <a href="events.php"><button>Back to Events</button></a>
                 </div>
             <?php } ?>
+
+
+        </div>
 
     </main>
 

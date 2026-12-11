@@ -12,13 +12,12 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     $username = trim($_POST['username'] ?? '');
     $password = $_POST['password'] ?? '';
 
-    if ($username === '' || $password === ''){
+    if ($username === '' || $password === '') {
         $loginErrors = "Please enter your username and password.";
-    }
-    else{
+    } else {
         $credCheck = adminCheck($db, $username, $password);
 
-        if ($credCheck && password_verify($password, $credCheck['password_hash'])){
+        if ($credCheck && password_verify($password, $credCheck['password_hash'])) {
 
             $_SESSION['user_id'] = $credCheck['id'];
             $_SESSION['username'] = $credCheck['username'];
@@ -26,9 +25,8 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
 
             header('Location: modify.php');
             exit;
-
-        }else{
-            $loginErrors = "You username or password is incorrect.";
+        } else {
+            $loginErrors = "Your username or password is incorrect.";
         }
     }
 }
@@ -51,21 +49,36 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     <?php include 'includes/navigation.php' ?>
     <main>
         <h1>Login</h1>
-        <form action="login.php" method="POST">
-            <label for="username">Username</label>
-            <input type="text" id="username" name="username" value="<?= htmlspecialchars($username) ?>">
+        <div class="bord smallbox text-center">
+            <form action="login.php" method="POST">
 
-            <!-- Don't keep value -->
-            <label for="password">Password</label>
-            <!-- PAssword instead of text to hide input (Shows dots) -->
-            <input type="password" id="password" name="password">
+                <div class="log-spacing">
+                    <label for="username">Username:</label>
+                    <input type="text" id="username" name="username" value="<?= htmlspecialchars($username) ?>">
+                    <br>
+                </div>
 
-            <?php if($loginErrors != ''){?>
-                <p class="alert"><?php echo htmlspecialchars($loginErrors) ?></p>
-            <?php } ?>
+                <!-- Don't keep value -->
+                <div class="log-spacing">
+                    <label for="password">Password:</label>
+                    <!-- PAssword instead of text to hide input (Shows dots) -->
+                    <input type="password" id="password" name="password">
 
-            <p><button type="submit">Log in</button></p>
-        </form>
+
+                    <!-- For alignment -->
+                </div>
+
+                <div class="log-spacingXS">
+                    <label></label>
+                    <?php if ($loginErrors != '') { ?>
+                        <p class="logErrors"><?php echo htmlspecialchars($loginErrors) ?></p>
+                    <?php } ?>
+                </div>
+
+                <p class="text-center mt-3"><button type="submit">Log in</button></p>
+            </form>
+
+        </div>
     </main>
 
 </body>

@@ -39,21 +39,22 @@ $user = true;
     <?php include 'includes/navigation.php' ?>
     <main>
         <h1>All Registered Users</h1>
+        <div class="bord eventbox">
 
-        <!-- Only shows block if there is an event -->
-        <?php if ($allEvents != null) { ?>
+            <!-- Only shows block if there is an event -->
+            <?php if ($allEvents != null) { ?>
 
-            <!-- Displays each event, but only if there are registrations, otherwise, it will not show the event title. Inlcudes past events for record keeping. -->
-            <?php foreach ($allEvents as $event) {
-                $user = getAllReg($db, $event->id);
+                <!-- Displays each event, but only if there are registrations, otherwise, it will not show the event title. Inlcudes past events for record keeping. -->
+                <?php foreach ($allEvents as $event) {
+                    $user = getAllReg($db, $event->id);
 
-                // Toggle for events, but no registrations demo
-                // $user = null;
-            ?>
-                <?php if ($user != null) { ?>
+                    // Toggle for events, but no registrations demo
+                    // $user = null;
+                ?>
+                    <?php if ($user != null) { ?>
 
-                    <div class="bord eventbox">
-                        <p> <b><?php echo htmlspecialchars($event->title) ?> </b>
+
+                        <b><?php echo htmlspecialchars($event->title) ?> </b>
                         <ul class="nameList">
 
                             <?php foreach ($user as $details) { ?>
@@ -64,33 +65,36 @@ $user = true;
                                 </li>
 
 
-                            <?php } ?>                        
+                            <?php } ?>
 
                         </ul>
-                    </div>
+                        <br>
+
+                    <?php } ?>
                 <?php } ?>
+
             <?php } ?>
 
-        <?php } ?>
-
-        <?php if ($allEvents == null) { ?>
-            <div class="bord eventbox text-center">
-                <p>There are currently no events for users to sign up for.<br>Create a new event and check back here for registrations.</p>
+            <?php if ($allEvents == null) { ?>
+                <div class="text-center">
+                    <p>There are currently no events for users to sign up for.<br>Create a new event and check back here for registrations.</p>
                 <a href="add.php"><button>Add Event</button></a>
-            </div>
+
+                </div>
 
 
-        <?php } ?>
+            <?php } ?>
 
-        <?php if ($user == null) { ?>
-            <div class="bord eventbox text-center">
-                <p>You have events created, but no one has registered for them yet.<br>Check back here later to see any new registrations.</p>
-            </div>
-
-
-        <?php } ?>
+            <?php if ($user == null) { ?>
+                <div class="text-center">
+                    <p>You have events created, but no one has registered for them yet.<br>Check back here later to see any new registrations.</p>
+                </div>
 
 
+
+            <?php } ?>
+
+        </div>
     </main>
 
 </body>

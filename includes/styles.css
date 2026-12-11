@@ -1,15 +1,22 @@
-html {
-
+html,body {
     height: 100%;
-    width: 100%;
 }
 
 body {
     font-size: 1.2em;
+    margin: 0px;  
+    padding: 0%;
     background-color: #e0eef8;
-    margin-bottom: 3%;
+}
+.height{
+     height: 100%;
 }
 
+.fullpage {
+    padding: 5%;
+    background-color: white;
+    height: 94%;
+}
 
 nav {
     background-color: #8ebfe5;
@@ -48,6 +55,10 @@ button {
     margin: 5%;
 }
 
+.smallbox {
+    margin: 5%;
+}
+
 .bord {
     border: 3px solid #355872;
     border-radius: 15px;
@@ -73,7 +84,8 @@ button {
     border: 3px solid #3558729f;
     margin: 5px;
 }
-.nameList ul{
+
+.nameList ul {
     padding: 0%;
     margin: 0%;
 }
@@ -97,44 +109,103 @@ button {
 }
 
 
+/* LOGIN / OUT Format */
+.log-spacing {
+    display: grid;
+    grid-template-columns: 100px 1fr;
+    gap: 10px 5px;
+    max-width: 500px;
+    margin: auto;
+    padding: 5px;
+}
+
+.log-spacing label {
+    text-align: left;
+}
+
+.logErrors {
+    color: red;
+    font-size: .9em;
+    text-align: center;
+}
+
+.log-spacingXS {
+    text-align: right;
+
+}
+
+.log-spacingXS label {
+    display: none;
+}
+
 
 /* Medium and up */
 @media (min-width: 768px) {
-    body {
-        background-color: yellow;
+
+      h1 {
+        margin-top: 0%;
+        margin-bottom: 1%;
+
     }
+
+    .log-spacingXS {
+        display: grid;
+        grid-template-columns: 100px 1fr;
+        gap: 10px 5px;
+        max-width: 500px;
+        margin: auto;
+        padding: 5px;
+    }
+
+    .log-spacingXS label {
+        display: block;
+    }
+
+    .smallbox {
+        margin-left: 15%;
+        margin-right: 15%;
+    }
+
+    .fullpage {
+        padding: 2%;
+        margin: 3%;
+        border-radius: 15px;    height: 90%;
+            border: 3px solid #355872;
+
+    }
+
+    
 }
 
 /* Large */
 @media (min-width: 992px) {
-    body {
-        background-color: rgb(30, 255, 0);
 
-    }
+main {
+    margin-left: 10%;
+    margin-right: 10%;
 
-    main {
-        margin-left: 10%;
-        margin-right: 10%;
-
-    }
-
-    .eventbox {
-        margin: 2%;
-    }
-
-    .buttonsRight {
-        margin-bottom: 1%;
-    }
 }
 
+.eventbox {
+    margin: 2%;
+}
+
+.buttonsRight {
+    margin-bottom: 1%;
+}
+.fullpage {
+    margin-left: 5%;
+    margin-right: 5%;
+    margin-top: 2%;
+    
+
+}
+
+}
 
 
 /*Extra Large */
 @media (min-width: 1200px) {
-    body {
-        background-color: rgb(255, 0, 64);
-
-    }
 
     main {
         margin-left: 15%;
@@ -142,17 +213,27 @@ button {
 
     }
 
-    h1 {
-        margin-top: 2%;
-        margin-bottom: 2%;
-
-    }
 
     .eventbox {
         margin: 1%;
+        margin-left: 12%;
+        margin-right: 12%;
     }
 
     .buttonsRight {
         margin-bottom: 0%;
     }
+
+    .smallbox {
+        margin-left: 20%;
+        margin-right: 20%;
+    }
+
+    .fullpage {
+        margin-left: 15%;
+        margin-right: 15%;
+        height: 85%;
+    }
+
+
 }
