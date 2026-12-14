@@ -41,15 +41,16 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <?php include 'includes/links.php' ?>
 
-    <title>Login</title>
+    <title>The Ocean Star - Login</title>
 
 </head>
 
 <body>
     <?php include 'includes/navigation.php' ?>
     <main>
-        <h1>Login</h1>
-        <div class="bord smallbox text-center">
+    
+        <div class="bord smallbox text-center vAdjust">
+            <h1>Login</h1>
             <form action="login.php" method="POST">
 
                 <div class="log-spacing">

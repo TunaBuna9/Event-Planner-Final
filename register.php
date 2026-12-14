@@ -113,10 +113,12 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         <div class="bord smallbox">
             <?php if ($event != false && $succsess != true) { ?>
 
-                <form action="register.php" method="POST" novalidate>
-                    <h2 class="text-center">Register for <?php echo htmlspecialchars($event['title']) ?></h2>
+                <a href="eventdetail.php?id=<?php echo $id ?>" > <i class="fa-solid fa-arrow-left-long"></i> Back to Event Details</a>
+                <br>
 
-                    <!-- MAKE FIRST HIDDEN -->
+                <form action="register.php" method="POST" novalidate>
+                    <h1 class="text-center">Register for <?php echo htmlspecialchars($event['title']) ?></h1>
+
                     <!-- Event ID -->
                     <input type="hidden" name="event_id" value="<?php echo htmlspecialchars($id) ?>">
 
@@ -146,9 +148,9 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
                         <div class="invalid-feedback"><?= htmlspecialchars($errors['email']) ?></div>
                     <?php endif; ?>
 
-                  <div class="text-center">
-                      <button type="submit">Sign up for <?php echo htmlspecialchars($event['title']) ?></button>
-                  </div>
+                    <div class="text-center">
+                        <button type="submit">Register for <?php echo htmlspecialchars($event['title']) ?></button>
+                    </div>
                 </form>
 
             <?php } ?>
@@ -177,12 +179,13 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
                         <br>
                         Registered Email: <?php echo htmlspecialchars($reg_email) ?>
 
-                        
-                        <ul>
-                            <li>Date: <?php echo htmlspecialchars(date('F j, Y - g:ia', $uniEvent)); ?></li>
-                            <li>Location: <?php echo htmlspecialchars($event['location']) ?></li>
-                        </ul><hr>
-                        <?php echo htmlspecialchars($event['description']) ?>
+
+                    <ul>
+                        <li>Date: <?php echo htmlspecialchars(date('F j, Y - g:ia', $uniEvent)); ?></li>
+                        <li>Location: <?php echo htmlspecialchars($event['location']) ?></li>
+                    </ul>
+                    <hr>
+                    <?php echo htmlspecialchars($event['description']) ?>
                     </p>
                 </div>
             <?php } ?>

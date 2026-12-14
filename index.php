@@ -9,7 +9,7 @@ session_start();
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Home</title>
+    <title>The Ocean Star - Home</title>
     <?php include 'includes/links.php' ?>
 
 </head>
@@ -18,7 +18,7 @@ session_start();
     <?php include 'includes/navigation.php' ?>
 
     <main class="fullpage">
-            <h1>The Ocean Star</h1>
+            <h1 id="mainTitle">The Ocean Star</h1>
             <div class="text-center">
                 <h2>North Walter City's Offical Stop for all local events!</h2>
                 <hr>
@@ -26,8 +26,10 @@ session_start();
             <hr>
             </div>
 
-            <div>
+
                 <h3>Q&A</h3>
+
+            <div class="accord">
                 <div class="accordion" id="accordion">
                     <div class="accordion-item">
                         <h2 class="accordion-header" id="headingOne">
@@ -72,6 +74,8 @@ session_start();
             </div>
 
     </main>
+
+    
 </body>
 
 </html>

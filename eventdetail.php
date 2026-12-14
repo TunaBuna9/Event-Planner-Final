@@ -70,7 +70,8 @@ if ($event === false) {
             <!-- Only displays details if the event id exists -->
             <?php if ($event != false) { ?>
 
-                <a href="events.php" class="ms-3"> <i class="fa-solid fa-arrow-left-long"></i> Back to Events List</a>
+                <a href="events.php"> <i class="fa-solid fa-arrow-left-long"></i> Back to Events List</a>
+                <br>
                 <h1><?php echo htmlspecialchars($event['title']) ?></h1>
                 <div>
                     <p>

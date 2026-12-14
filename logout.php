@@ -51,8 +51,9 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
 <body>
     <?php include 'includes/navigation.php' ?>
     <main>
-        <h1>Logout</h1>
-        <div class="bord eventbox text-center">
+        
+        <div class="bord vAdjust smallbox text-center ">
+            <h1 class="mb-1">Logout</h1>
             <h2 class="sublabel">Are you sure you want to logout?</h2>
             <form action="#" method="POST" class="ms-3 formMax">
                 <input type="hidden" name="logout" value="true">

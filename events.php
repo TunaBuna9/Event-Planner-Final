@@ -33,7 +33,7 @@ $uniCurDay = time();
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <?php include 'includes/links.php' ?>
 
-    <title>Document</title>
+    <title>The Ocean Star - Home</title>
 
 </head>
 
@@ -42,36 +42,46 @@ $uniCurDay = time();
     <main>
 
 
-        <!-- Display event -->
-        <?php foreach ($eventList as $event) { // Gets datetime from the database
-            $eventDay = $event->event_date;
-            $uniEvent = strtotime($eventDay);
-            // Compares unix of both current date and event date and only display curent and futture events
-            if ($uniCurDay <= $uniEvent) {
-                $futureEvents = true; ?>
+            <div class="container">
+                <div class="row">
 
-                <div class="card" style="width: 75%;">
-                    <img src="..." class="card-img-top" alt="...">
-                    <div class="card-body">
-                        <h5 class="card-title"><?php echo htmlspecialchars($event->title); ?></h5>
-                        <p class="card-text">
-                            Date: <?php echo htmlspecialchars(date('F j, Y - g:ia', $uniEvent)); ?>
-                            <br>
-                            Location: <?php echo htmlspecialchars($event->location); ?>
-                        </p>
-
-                        <a href="eventdetail.php?id=<?= (int) $event->id ?>" class="btn btn-primary">See Details</a>
-                    </div>
+                    <?php foreach ($eventList as $event) { // Gets datetime from the database
+                        $eventDay = $event->event_date;
+                        $uniEvent = strtotime($eventDay);
+                        // Compares unix of both current date and event date and only display curent and future events
+                        if ($uniCurDay <= $uniEvent) {
+                            $futureEvents = true; ?>
+                            <div class="col-sm-12 col-md-6 p-2">
+                                <div class="card h-100  m-2 bord " >
+                                    <h3 class="text-center card-title"><?php echo htmlspecialchars($event->title); ?></h3>
+                                    
+                                    <div class="card-body p-2">
+                                        <p class="card-text">
+                                            <b>Date: </b><?php echo htmlspecialchars(date('F j, Y - g:ia', $uniEvent)); ?>
+                                            <br>
+                                            <b>Location:</b> <?php echo htmlspecialchars($event->location); ?>
+                                        </p>
+                                    </div>
+                                    <div class="text-center">
+                                        <a href="eventdetail.php?id=<?= (int) $event->id ?>" class="btn btn-primary w-50 ">See Details</a>
+                                    </div>
+                                </div>
+                            </div>
+                        <?php } ?>
+                    <?php } ?>
                 </div>
-            <?php } ?>
-        <?php } ?>
+            </div>
+        </div>
+
+
 
         <!-- No upcoming events message -->
         <?php if ($futureEvents == false) { ?>
-            <p>There are no upcoming events at this time. Please check back in later for more exciting opportunities!</p>
+            <div class="bord eventbox">
+
+                <p class="text-center">There are no upcoming events at this time. Please check back in later for more exciting opportunities!</p>
+            </div>
         <?php } ?>
-
-
 
     </main>
 
