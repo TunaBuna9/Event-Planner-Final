@@ -101,7 +101,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
                 <?php endif; ?>
                 <br>
 
-                <div class="text-center mb-3">
+                <div class="text-center mb-3 signup">
                     <button type="submit">Create Event</button>
                 </div>
 

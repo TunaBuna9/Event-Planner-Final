@@ -1,13 +1,21 @@
+@import url('https://fonts.googleapis.com/css2?family=Berkshire+Swash&family=Cantarell&family=Comic+Relief:wght@400;700&family=Gamja+Flower&family=Gelasio:ital,wght@0,400..700;1,400..700&family=IM+Fell+English:ital@0;1&family=Kosugi+Maru&family=Redaction+10:ital,wght@0,400;0,700;1,400&family=Rouge+Script&display=swap');
+
+
+
+
 html,
-body {
-    height: 100%;
-}
+body { font-family: "Cantarell", sans-serif;
+    height: 100%;}
 
 body {
     font-size: 1.2em;
     margin: 0px;
     padding: 0%;
     background-color: #e0eef8;
+}
+
+main {
+    padding-bottom: 3%;
 }
 
 .height {
@@ -20,10 +28,45 @@ body {
     height: 94%;
 }
 
+.navbar-brand{
+   font-family: "Redaction 10", serif;
+}
+
 nav {
-    background-color: #8ebfe5;
+    color: black;
+    background-color: #8bcafd;
     border-bottom: 2px solid #355872;
 }
+
+.nav-link {
+    padding: 1px;
+}
+
+.menu-link {
+    background-color: #fcfcfce9;
+    border: 2px solid #355872;
+    width: 50%;
+    margin: auto;
+    border-radius: 15px;
+    padding: 5px;
+}
+
+.menu-link:hover {
+    background-color: #88abca;
+    border: 2px solid #294356;
+}
+
+.menu-link:active {
+    background-color: #688298;
+    color: white;
+}
+
+
+/* OVerwrites Button class style later */
+nav button:hover {
+    background-color: initial;
+}
+
 
 /* Title for pages */
 h1 {
@@ -48,10 +91,48 @@ h1 {
     text-align: center;
 }
 
-button {
+.signup button {
     border-radius: 10px;
-    padding-left: 1%;
-    padding-right: 1%;
+    padding-left: 2%;
+    padding-right: 2%;
+    border-color: #355872;
+    background-color: #e0eef8;
+    margin: 1%;
+
+}
+
+.signup button:hover {
+    border-color: #29465b;
+    background-color: #a8c7e2;
+}
+
+.signup button:active {
+    background-color: #87a9c6;
+
+}
+
+
+.delBut button {
+    border-radius: 10px;
+    padding-left: 2%;
+    padding-right: 2%;
+    border-color: #fc6565c6;
+    background-color: #f8c4c4c6;
+    margin: 1%;
+    color: red;
+
+}
+
+.delBut button:hover {
+    border-color: rgb(55, 6, 6);
+    background-color: rgb(251, 55, 55);
+    color: black;
+}
+
+.delBut button:active {
+border-color: rgb(22, 1, 1);
+    background-color: rgb(159, 30, 30);
+    color: white;
 }
 
 .eventbox {
@@ -84,7 +165,7 @@ button {
 }
 
 .nameList {
-    border: 3px solid #3558729f;
+    border: 3px solid #3558727d;
     margin: 5px;
 }
 
@@ -146,13 +227,15 @@ button {
 }
 
 /* Verticle centering */
-.vAdjust{
+.vAdjust {
     margin-top: 20%;
 }
 
 
 /* Medium and up */
 @media (min-width: 768px) {
+
+
 
     #mainTitle {
         margin-top: 0%;
@@ -187,21 +270,41 @@ button {
     .fullpage {
         padding: 2%;
         margin: 3%;
+        height: 85%;
+        min-height: 600px;
         border-radius: 15px;
-        height: 90%;
         border: 3px solid #355872;
-
     }
 
 
-    .vAdjust{
-    margin-top: 15%;
-}
+    .vAdjust {
+        margin-top: 15%;
+    }
+
 
 }
 
 /* Large */
 @media (min-width: 992px) {
+
+    .nav-link {
+        padding: initial;
+    }
+
+    .menu-link {
+        border-radius: 10px;
+        background-color: initial;
+        width: initial;
+        border: none;
+        padding: 5px;
+    }
+
+    .menu-link:hover {
+        background-color: #ffffffdd;
+        border: none;
+
+
+    }
 
     main {
         margin-left: 10%;
@@ -222,9 +325,9 @@ button {
         margin-top: 2%;
     }
 
-    .vAdjust{
-    margin-top: 10%;
-}
+    .vAdjust {
+        margin-top: 10%;
+    }
 
 }
 
@@ -235,6 +338,7 @@ button {
     main {
         margin-left: 15%;
         margin-right: 15%;
+
     }
 
 

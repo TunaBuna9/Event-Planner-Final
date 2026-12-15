@@ -98,6 +98,11 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
             <div class="bord eventbox text-center">
                 <h2 class="mt-2"> No Results</h2>
                 <p><?php echo $errors['id_error'] ?></p>
+                 <div class="text-center  signup"> 
+                        <a href="modify.php">
+                            <button>Back to list</button>
+                        </a>
+                    </div>
             </div>
 
         <?php } else { ?>
@@ -137,7 +142,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
                     <?php endif; ?>
                     <br>
 
-                    <div class="text-center mb-3">
+                    <div class="text-center mb-3 signup">
                         <button type="submit">Update Event Info</button>
 
                     </div>

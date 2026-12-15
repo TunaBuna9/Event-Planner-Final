@@ -39,38 +39,36 @@ $uniCurDay = time();
 
 <body>
     <?php include 'includes/navigation.php' ?>
-    <main>
+    <main class="pb-3">
+        <div class="container">
+            <div class="row">
 
+                <?php foreach ($eventList as $event) { // Gets datetime from the database
+                    $eventDay = $event->event_date;
+                    $uniEvent = strtotime($eventDay);
+                    // Compares unix of both current date and event date and only display curent and future events
+                    if ($uniCurDay <= $uniEvent) {
+                        $futureEvents = true; ?>
+                        <div class="col-sm-12 col-md-6 p-2">
+                            <div class="card h-100  m-2 bord ">
+                                <h3 class="text-center card-title"><?php echo htmlspecialchars($event->title); ?></h3>
 
-            <div class="container">
-                <div class="row">
-
-                    <?php foreach ($eventList as $event) { // Gets datetime from the database
-                        $eventDay = $event->event_date;
-                        $uniEvent = strtotime($eventDay);
-                        // Compares unix of both current date and event date and only display curent and future events
-                        if ($uniCurDay <= $uniEvent) {
-                            $futureEvents = true; ?>
-                            <div class="col-sm-12 col-md-6 p-2">
-                                <div class="card h-100  m-2 bord " >
-                                    <h3 class="text-center card-title"><?php echo htmlspecialchars($event->title); ?></h3>
-                                    
-                                    <div class="card-body p-2">
-                                        <p class="card-text">
-                                            <b>Date: </b><?php echo htmlspecialchars(date('F j, Y - g:ia', $uniEvent)); ?>
-                                            <br>
-                                            <b>Location:</b> <?php echo htmlspecialchars($event->location); ?>
-                                        </p>
-                                    </div>
-                                    <div class="text-center">
-                                        <a href="eventdetail.php?id=<?= (int) $event->id ?>" class="btn btn-primary w-50 ">See Details</a>
-                                    </div>
+                                <div class="card-body p-2">
+                                    <p class="card-text">
+                                        <b>Date: </b><?php echo htmlspecialchars(date('F j, Y - g:ia', $uniEvent)); ?>
+                                        <br>
+                                        <b>Location:</b> <?php echo htmlspecialchars($event->location); ?>
+                                    </p>
+                                </div>
+                                <div class="text-center signup">
+                                    <a href="eventdetail.php?id=<?= (int) $event->id ?>"><button>See Details</button></a>
                                 </div>
                             </div>
-                        <?php } ?>
+                        </div>
                     <?php } ?>
-                </div>
+                <?php } ?>
             </div>
+        </div>
         </div>
 
 
@@ -78,7 +76,6 @@ $uniCurDay = time();
         <!-- No upcoming events message -->
         <?php if ($futureEvents == false) { ?>
             <div class="bord eventbox">
-
                 <p class="text-center">There are no upcoming events at this time. Please check back in later for more exciting opportunities!</p>
             </div>
         <?php } ?>

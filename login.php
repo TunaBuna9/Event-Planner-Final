@@ -48,7 +48,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
 <body>
     <?php include 'includes/navigation.php' ?>
     <main>
-    
+
         <div class="bord smallbox text-center vAdjust">
             <h1>Login</h1>
             <form action="login.php" method="POST">
@@ -64,11 +64,9 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
                     <label for="password">Password:</label>
                     <!-- PAssword instead of text to hide input (Shows dots) -->
                     <input type="password" id="password" name="password">
-
-
-                    <!-- For alignment -->
                 </div>
 
+                    <!-- For alignment -->
                 <div class="log-spacingXS">
                     <label></label>
                     <?php if ($loginErrors != '') { ?>
@@ -76,7 +74,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
                     <?php } ?>
                 </div>
 
-                <p class="text-center mt-3"><button type="submit">Log in</button></p>
+                <p class="text-center mt-3 signup"><button type="submit">Log in</button></p>
             </form>
 
         </div>

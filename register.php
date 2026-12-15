@@ -15,6 +15,7 @@ $urlerrors = [];
 $urlerrors['invalid_id'] = "";
 $urlerrors['id_nomatch'] = "";
 $urlerrors['date'] = "";
+$urlerrors['title'] = "";
 
 // User input error handling
 $errors = [];
@@ -33,12 +34,14 @@ if ($_SERVER['REQUEST_METHOD'] === 'GET') {
     if ($id_check == '') {
         $event = false;
         $urlerrors['invalid_id'] = "Please enter an event id or select an event from the upcoming events list!";
+        $urlerrors['title'] = "No event Found";
     }
 
     // Not int ID
     elseif ($id === false) {
         $event = false;
         $urlerrors['invalid_id'] = "Sorry, that's not a valid event id. Please only search using the id number, or check out upcoming events page for more exciting events!";
+        $urlerrors['title'] = "No event Found";
     } else {
         $event = getEvent($db, (int) $id);
 
@@ -46,6 +49,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'GET') {
         if ($event == null) {
             $event === false;
             $urlerrors['id_nomatch'] = "Sorry, there's no event matching that id. Please try again, or check out upcoming events page for more exciting events!";
+            $urlerrors['title'] = "No event Found";
         }
         // ID was valid and in database
         else {
@@ -55,6 +59,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'GET') {
             if ($uniCurDay >= strtotime($event['event_date'])) {
                 $event = false;
                 $urlerrors['date'] = "Sorry, this event is already over. Check out upcoming events page for exciting events you can join today!";
+                $urlerrors['title'] = "This event is over.";
             }
         }
     }
@@ -110,10 +115,10 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
 
     <main>
         <!-- Sign up Form -->
-        <div class="bord smallbox">
-            <?php if ($event != false && $succsess != true) { ?>
+        <?php if ($event != false && $succsess != true) { ?>
+            <div class="bord smallbox">
 
-                <a href="eventdetail.php?id=<?php echo $id ?>" > <i class="fa-solid fa-arrow-left-long"></i> Back to Event Details</a>
+                <a href="eventdetail.php?id=<?php echo $id ?>"> <i class="fa-solid fa-arrow-left-long"></i> Back to Event Details</a>
                 <br>
 
                 <form action="register.php" method="POST" novalidate>
@@ -148,26 +153,31 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
                         <div class="invalid-feedback"><?= htmlspecialchars($errors['email']) ?></div>
                     <?php endif; ?>
 
-                    <div class="text-center">
+                    <div class="text-center mt-2 signup">
                         <button type="submit">Register for <?php echo htmlspecialchars($event['title']) ?></button>
                     </div>
                 </form>
+            </div>
 
-            <?php } ?>
+        <?php } ?>
 
-            <!-- Major erros and alt display -->
-            <?php if ($event === false) { ?>
-                <div class="text-center">
-                    <?php echo htmlspecialchars($urlerrors['date']) ?>
+        <!-- Major erros and alt display -->
+        <?php if ($event === false) { ?>
+            <div class="bord smallbox vAdjust text-center signup">
+                <h2 class="sublabel"><?php echo htmlspecialchars($urlerrors['title']) ?></h2>
+
+                <p><?php echo htmlspecialchars($urlerrors['date']) ?>
                     <?php echo htmlspecialchars($urlerrors['invalid_id']) ?>
-                    <?php echo htmlspecialchars($urlerrors['id_nomatch']) ?>
-                    <br>
-                    <a href="events.php"><button>Back to Events</button></a>
+                    <?php echo htmlspecialchars($urlerrors['id_nomatch']) ?></p>
 
-                </div>
-            <?php } ?>
+                <a href="events.php"><button>Back to Events</button></a>
 
-            <?php if ($succsess == true) { ?>
+            </div>
+        <?php } ?>
+
+        <?php if ($succsess == true) { ?>
+            <div class="bord smallbox">
+
                 <h1>
                     You're all signed up!
                 </h1>
@@ -185,10 +195,19 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
                         <li>Location: <?php echo htmlspecialchars($event['location']) ?></li>
                     </ul>
                     <hr>
-                    <?php echo htmlspecialchars($event['description']) ?>
+
+                    <!-- BAck to events button -->
+                    <div class="text-center pt-1 signup"> 
+                        <a href="events.php">
+                            <button>Back to Events</button>
+                        </a>
+                    </div>
+
+
                     </p>
                 </div>
-            <?php } ?>
+            </div>
+        <?php } ?>
 
 
     </main>

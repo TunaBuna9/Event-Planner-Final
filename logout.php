@@ -52,7 +52,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     <?php include 'includes/navigation.php' ?>
     <main>
         
-        <div class="bord vAdjust smallbox text-center ">
+        <div class="bord vAdjust smallbox text-center signup">
             <h1 class="mb-1">Logout</h1>
             <h2 class="sublabel">Are you sure you want to logout?</h2>
             <form action="#" method="POST" class="ms-3 formMax">

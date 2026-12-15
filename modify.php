@@ -68,20 +68,26 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
 
                     <div class="buttonsRight">
                         <!-- Edit Event -->
-                        <a href="edit.php?id=<?= htmlspecialchars((int)$event->id) ?>">
+                         <span class="signup"> 
+                            <a href="edit.php?id=<?= htmlspecialchars((int)$event->id) ?>">
                             <button>Edit Event</button>
                         </a>
+
+</span>
+                       
 
                         <!-- Delete Event -->
                         <form action="modify.php" method="POST" class="ms-3 formMax">
                             <input type="hidden" name="event_id" value="<?php echo ($event->id) ?> ">
-                            <button type="submit"><b class="text-danger inline">Delete Event</b></button>
+                            <span class="delBut">
+                                <button type="submit"><b class="inline">Delete Event</b></button>
+                            </span>
                         </form>
                     </div>
                 </div>
             <?php } ?>
         <?php } else { ?>
-            <div class="bord eventbox text-center">
+            <div class="bord eventbox text-center signup">
                 <p>There are currently no past of future events. <br>Click below to create a new Event.</p>
 
                 <a href="add.php"><button>Add Event</button></a>

@@ -39,7 +39,7 @@ $user = true;
     <?php include 'includes/navigation.php' ?>
     <main>
         <h1>All Registered Users</h1>
-        <div class="bord eventbox">
+        <div class="bord eventbox ">
 
             <!-- Only shows block if there is an event -->
             <?php if ($allEvents != null) { ?>
@@ -54,8 +54,9 @@ $user = true;
                     <?php if ($user != null) { ?>
 
 
+                    <!-- If here is and event and it has registered users, it will display both email and the name given as sign up -->
                         <b><?php echo htmlspecialchars($event->title) ?> </b>
-                        <ul class="nameList">
+                        <ul class="nameList ">
 
                             <?php foreach ($user as $details) { ?>
                                 <li>
@@ -63,7 +64,6 @@ $user = true;
                                     -
                                     <?php echo htmlspecialchars($details->email) ?>
                                 </li>
-
 
                             <?php } ?>
 

@@ -66,9 +66,10 @@ if ($event === false) {
     <?php include 'includes/navigation.php' ?>
 
     <main>
-        <div class="bord smallbox">
-            <!-- Only displays details if the event id exists -->
-            <?php if ($event != false) { ?>
+
+        <!-- Only displays details if the event id exists -->
+        <?php if ($event != false) { ?>
+            <div class="bord smallbox">
 
                 <a href="events.php"> <i class="fa-solid fa-arrow-left-long"></i> Back to Events List</a>
                 <br>
@@ -90,26 +91,24 @@ if ($event === false) {
                 <form action="register.php" method="get">
                     <input type="hidden" name="event_id" value="<?php echo htmlspecialchars($id) ?>">
 
-                    <div class="text-center">
-                        <button type="submit" >Sign Up for <?php echo htmlspecialchars($event['title']) ?></button>
+                    <div class="text-center signup">
+                        <button type="submit ">Sign Up for <?php echo htmlspecialchars($event['title']) ?></button>
                     </div>
                 </form>
-            <?php } ?>
+            </div>
+        <?php } ?>
 
-            <!-- Error displays -->
-            <?php if ($event === false) { ?>
-                <div class="text-center">
-                    <?php echo htmlspecialchars($idError) ?>
-                    <br>
-                    <a href="events.php"><button>Back to Events</button></a>
-                </div>
-            <?php } ?>
-
-
-        </div>
+        <!-- Error displays -->
+        <?php if ($event === false) { ?>
+            <div class="bord smallbox text-center vAdjust signup">
+                <h2 class="sublabel">No event found</h2> 
+                <p><?php echo htmlspecialchars($idError) ?></p>
+                
+                <a href="events.php"><button>Back to Events</button></a>
+            </div>
+        <?php } ?>
 
     </main>
-
 
 </body>
 
