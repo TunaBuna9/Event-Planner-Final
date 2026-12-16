@@ -60,21 +60,21 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
                         <br>
                         <!-- Description: -->
                         <hr>
-                        <div class="px-3">
-                            <?php echo htmlspecialchars($event->description); ?>
-                        </div>
+                    <div class="px-3">
+                        <?php echo htmlspecialchars($event->description); ?>
+                    </div>
                     <hr>
                     </p>
 
                     <div class="buttonsRight">
                         <!-- Edit Event -->
-                         <span class="signup"> 
+                        <span class="signup">
                             <a href="edit.php?id=<?= htmlspecialchars((int)$event->id) ?>">
-                            <button>Edit Event</button>
-                        </a>
+                                <button>Edit Event</button>
+                            </a>
 
-</span>
-                       
+                        </span>
+
 
                         <!-- Delete Event -->
                         <form action="modify.php" method="POST" class="ms-3 formMax">

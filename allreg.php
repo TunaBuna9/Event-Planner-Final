@@ -54,7 +54,7 @@ $user = true;
                     <?php if ($user != null) { ?>
 
 
-                    <!-- If here is and event and it has registered users, it will display both email and the name given as sign up -->
+                        <!-- If here is and event and it has registered users, it will display both email and the name given as sign up -->
                         <b><?php echo htmlspecialchars($event->title) ?> </b>
                         <ul class="nameList ">
 
@@ -78,7 +78,7 @@ $user = true;
             <?php if ($allEvents == null) { ?>
                 <div class="text-center">
                     <p>There are currently no events for users to sign up for.<br>Create a new event and check back here for registrations.</p>
-                <a href="add.php"><button>Add Event</button></a>
+                    <a href="add.php"><button>Add Event</button></a>
 
                 </div>
 

@@ -32,26 +32,29 @@ $uniCurDay = time();
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <?php include 'includes/links.php' ?>
-
-    <title>The Ocean Star - Home</title>
-
+    <title>The Ocean Star - Events</title>
 </head>
 
 <body>
     <?php include 'includes/navigation.php' ?>
     <main class="pb-3">
+        <h1>Upcoming Events</h1>
         <div class="container">
             <div class="row">
 
                 <?php foreach ($eventList as $event) { // Gets datetime from the database
                     $eventDay = $event->event_date;
                     $uniEvent = strtotime($eventDay);
+
                     // Compares unix of both current date and event date and only display curent and future events
                     if ($uniCurDay <= $uniEvent) {
                         $futureEvents = true; ?>
+
                         <div class="col-sm-12 col-md-6 p-2">
                             <div class="card h-100  m-2 bord ">
-                                <h3 class="text-center card-title"><?php echo htmlspecialchars($event->title); ?></h3>
+                                <h3 class="text-center card-title">
+                                    <?php echo htmlspecialchars($event->title); ?>
+                                </h3>
 
                                 <div class="card-body p-2">
                                     <p class="card-text">
@@ -75,7 +78,7 @@ $uniCurDay = time();
 
         <!-- No upcoming events message -->
         <?php if ($futureEvents == false) { ?>
-            <div class="bord eventbox">
+            <div class="bord eventbox ">
                 <p class="text-center">There are no upcoming events at this time. Please check back in later for more exciting opportunities!</p>
             </div>
         <?php } ?>

@@ -105,7 +105,13 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Document</title>
+    <title>
+        <?php if ($event != false) { ?>
+            <?php echo htmlspecialchars("Sign up for " . $event['title']) ?>
+        <?php } else { ?>
+            Event Not Found
+        <?php } ?>
+    </title>
     <?php include 'includes/links.php' ?>
 
 </head>
@@ -197,7 +203,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
                     <hr>
 
                     <!-- BAck to events button -->
-                    <div class="text-center pt-1 signup"> 
+                    <div class="text-center pt-1 signup">
                         <a href="events.php">
                             <button>Back to Events</button>
                         </a>

@@ -1,6 +1,6 @@
 # Events Website
 
-## Database Security
+## Database Security and Setup
 In order protect your database in php my admin, you must set up permissions and credtials. First, within phpmyadmin you must navigate to the database you want to secure and run an sql statement creating a new user with your desired username and password. Save this information as you will need to put those creditials into Xamp.
 All database credentials MUST be placed in a folder that is unaccessible to any regular user so it is not delivered with the webpage itself. So, the next step is to create a folder called 'config' within your Xamp files, but not in the folder with the website being delivered to the users. In many setups, the location is often one directory up from 'htdocs'. After the config folder is created, you can input the creditials you created in phpmyadmin, using the format:
 
@@ -26,4 +26,4 @@ The information from the config folder will be inserted securely into the matchi
 
 
 ## Login & Sessions Note
-I included 'session start' on each page, as I felt that having acsess to the default or client side pages were important for an admin. To protect the admin pages, however, I added an aditional admin check and simply opted to reset the admin session on logout.
+I included 'session start' on each page, as I felt that having access to the default or client side pages were important for an admin. To protect the admin pages, however, I added an admin check and simply opted to reset the admin session on logout.

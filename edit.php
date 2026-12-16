@@ -98,16 +98,19 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
             <div class="bord eventbox text-center">
                 <h2 class="mt-2"> No Results</h2>
                 <p><?php echo $errors['id_error'] ?></p>
-                 <div class="text-center  signup"> 
-                        <a href="modify.php">
-                            <button>Back to list</button>
-                        </a>
-                    </div>
+                <div class="text-center  signup">
+                    <a href="modify.php">
+                        <button>Back to list</button>
+                    </a>
+                </div>
             </div>
 
         <?php } else { ?>
+
             <h1><?php echo htmlspecialchars($event['title']); ?></h1>
             <div class="bord eventbox">
+                <a href="modify.php"> <i class="fa-solid fa-arrow-left-long"></i> Back to Events List</a>
+                <br>
                 <h2 class="sublabel">Modify the feilds to update the information about the current event.</h2>
                 <form action="" method="POST">
                     <!-- Hidden!!! -->

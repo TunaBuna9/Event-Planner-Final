@@ -66,7 +66,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
                     <input type="password" id="password" name="password">
                 </div>
 
-                    <!-- For alignment -->
+                <!-- For alignment -->
                 <div class="log-spacingXS">
                     <label></label>
                     <?php if ($loginErrors != '') { ?>

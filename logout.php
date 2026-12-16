@@ -17,19 +17,12 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
 
     $_SESSION['admin'] = null;
 
-    if (ini_get('session.use_cookies')) {
-        $cookie = session_get_cookie_params();
+    session_destroy(); //User side
 
-        setcookie(session_name(), '', [
-            'expires' => time() - 3600, // One hour ago.
-            'path' => $cookie['path'],
-            'domain' => $cookie['domain'],
-            'secure' => $cookie['secure'],
-            'httponly' => $cookie['httponly'],
-        ]);
-    }
+    // Completely destryoys the current cookies, 
+    //however the session 'start on' eachpage imedatly recreates a new cookie token.
+    setcookie(session_name(), '', time() - 3600, '/'); //Serverside
 
-    session_destroy();
     header('Location: index.php');
     exit;
 }
@@ -43,15 +36,13 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <?php include 'includes/links.php' ?>
-
-    <title>Modify Events</title>
+    <title>Log Out</title>
 
 </head>
 
 <body>
     <?php include 'includes/navigation.php' ?>
     <main>
-        
         <div class="bord vAdjust smallbox text-center signup">
             <h1 class="mb-1">Logout</h1>
             <h2 class="sublabel">Are you sure you want to logout?</h2>
@@ -60,9 +51,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
                 <button type="submit">Yes</button>
             </form>
             <a href="modify.php"><button>No</button></a>
-
         </div>
-
     </main>
 </body>
 

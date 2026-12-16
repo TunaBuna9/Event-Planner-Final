@@ -95,7 +95,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
                 <br>
 
                 <label for="description">Description:</label>
-                <textarea name="description" value="<?php echo htmlspecialchars($desc) ?>" class="form-control <?= isset($errors['description']) ? 'is-invalid' : '' ?>" rows= "4"><?php echo htmlspecialchars($desc) ?> </textarea>
+                <textarea name="description" value="<?php echo htmlspecialchars($desc) ?>" class="form-control <?= isset($errors['description']) ? 'is-invalid' : '' ?>" rows="4"><?php echo htmlspecialchars($desc) ?> </textarea>
                 <?php if (isset($errors['description'])): ?>
                     <div class="invalid-feedback"><?php echo htmlspecialchars($errors['description']) ?></div>
                 <?php endif; ?>

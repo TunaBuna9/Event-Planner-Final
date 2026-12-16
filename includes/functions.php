@@ -54,7 +54,7 @@ function addEvent(PDO $db, Event $newEvent): void
         ':event_date' => $newEvent->event_date,
         ':location' => $newEvent->location,
         ':description' => $newEvent->description
-    
+
     ]);
 }
 
@@ -70,15 +70,16 @@ function updateEvent(PDO $db, Event $newEvent): void
         ':title' => $newEvent->title,
         ':event_date' => $newEvent->event_date,
         ':location' => $newEvent->location,
-        ':description' => $newEvent->description        
+        ':description' => $newEvent->description
 
     ]);
 }
 
 // Delete Event - Admin Side
-function deleteEvent(PDO $db, int $id){
-    $sql= 'DELETE FROM events WHERE id = :id; ';
-    $statement=$db->prepare($sql);
+function deleteEvent(PDO $db, int $id)
+{
+    $sql = 'DELETE FROM events WHERE id = :id; ';
+    $statement = $db->prepare($sql);
     $statement->execute([
         ':id' => $id
     ]);
@@ -102,7 +103,8 @@ function deleteEvent(PDO $db, int $id){
 
 // Take id and creates an array of 'User' objects.
 // Sorted by alphebetic order when applicable
-function getAllReg(PDO $db, int $id): array{
+function getAllReg(PDO $db, int $id): array
+{
     $sql = 'SELECT events.id, registrations.name, registrations.email FROM events INNER JOIN registrations ON registrations.event_id =events.id WHERE events.id = :id ORDER BY registrations.name ASC;';
 
     $list = [];
@@ -111,9 +113,9 @@ function getAllReg(PDO $db, int $id): array{
         ':id' => $id
     ]);
 
-foreach ($statement->fetchAll(PDO::FETCH_ASSOC) as $row){
-    $list[] = User::fromRow($row);
-}
+    foreach ($statement->fetchAll(PDO::FETCH_ASSOC) as $row) {
+        $list[] = User::fromRow($row);
+    }
     return $list;
 }
 

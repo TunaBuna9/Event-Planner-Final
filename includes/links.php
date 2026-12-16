@@ -10,4 +10,4 @@
 <link rel="stylesheet" href="includes/styles.css">
 
 <!-- Icon -->
-<link rel="icon" type="image/x-icon" href="images/book.png">
+<link rel="icon" type="image/x-icon" href="images/iconBlue.png">

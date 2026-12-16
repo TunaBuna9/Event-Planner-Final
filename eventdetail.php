@@ -101,9 +101,9 @@ if ($event === false) {
         <!-- Error displays -->
         <?php if ($event === false) { ?>
             <div class="bord smallbox text-center vAdjust signup">
-                <h2 class="sublabel">No event found</h2> 
+                <h2 class="sublabel">No event found</h2>
                 <p><?php echo htmlspecialchars($idError) ?></p>
-                
+
                 <a href="events.php"><button>Back to Events</button></a>
             </div>
         <?php } ?>
